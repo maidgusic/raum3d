@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rheinlanddamm 6 – Erdgeschoss</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfd8e0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  canvas { display: block; }
+  #hud { position: fixed; top: 12px; left: 12px; max-width: 340px; padding: 12px 14px; border-radius: 10px;
+         background: rgba(20, 22, 26, .78); color: #f3f3f0; font-size: 13px; line-height: 1.45; user-select: none; }
+  #hud h1 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+  #hud kbd { display: inline-block; min-width: 14px; padding: 0 5px; border-radius: 4px; background: #3a3f47; font: inherit; text-align: center; }
+  #hud .note { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.18); color: #ffd27a; }
+  #hud.klein .mehr { display: none; }
+  #umschalten { display: block; width: 100%; margin: 4px 0 8px; padding: 9px 10px; border: 0; border-radius: 7px; background: #2f7d4f; color: #fff; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
+  #umschalten.zurueck { background: #4a5059; }
+  #aussen { display: block; width: 100%; margin: 0 0 8px; padding: 7px 10px; border: 1px solid #6b7280; border-radius: 7px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+  #decke { display: block; width: 100%; margin: 0 0 8px; padding: 7px 10px; border: 1px solid #c8161d; border-radius: 7px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+  #variante { padding: 1px 7px; border-radius: 5px; background: #4a5059; }
+  #variante.plan { background: #2f7d4f; }
+  #cross { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
+           background: rgba(255,255,255,.7); pointer-events: none; }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="hud">
+  <h1>Rheinlanddamm 6 – Erdgeschoss · <span id="variante">Bestand</span></h1>
+  <button id="umschalten" type="button">Zur Planung wechseln</button>
+  <button id="decke" type="button" style="display:none">Decke</button>
+  <button id="aussen" type="button">Außenansicht</button>
+  <div class="mehr">
+    <div><kbd>Klick</kbd> ins Bild: Maus zum Umsehen (<kbd>Esc</kbd> löst sie wieder), oder mit gedrückter Maustaste ziehen</div>
+    <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> gehen · <kbd>Shift</kbd> schneller · <kbd>Q</kbd><kbd>E</kbd> drehen</div>
+    <div><kbd>B</kbd> Bestand ↔ Planung umschalten · <kbd>C</kbd> Deckenfarbe</div>
+    <div><kbd>M</kbd> Maße ein/aus · <kbd>G</kbd> Grundriss von oben · <kbd>O</kbd> Außenansicht · <kbd>H</kbd> Hilfe ein/aus</div>
+    <div>Quest (ein Controller reicht): A halten = gehen · Zeigefinger-Taste halten und Hand wischen = drehen · Mittelfinger-Taste = zum grünen Ring springen · B = Bestand ↔ Planung · Stick drücken = Maße</div>
+    <div class="note">Höhen sind geschätzt (Decke 3,00 m, Brüstung 0,80 m). Grundriss nach Bestandsplan vom 09.12.2026.</div>
+  </div>
+</div>
+<div id="cross"></div>
+<script type="module" src="./main.js?v=21"></script>
+</body>
+</html>
